@@ -84,9 +84,10 @@ M30 = "255.255.255.252"
 
 # name: [(node, ip, mask)]   (see scripts/common.sh for the plan)
 LINKS = {
-    # core links 10.0.1N.0/31: core-p .1, PE N .0
+    # core links 10.0.XY.0/31 between routers X < Y: X gets .1, Y gets .0
+    # The edge DC hangs off agg-pe (one hop from the gNB side); central and dn via core-p.
     "core-agg":     [("core-p", "10.0.12.1", M31), ("agg-pe", "10.0.12.0", M31)],
-    "core-edge":    [("core-p", "10.0.13.1", M31), ("edge-dc-pe", "10.0.13.0", M31)],
+    "agg-edge":     [("agg-pe", "10.0.23.1", M31), ("edge-dc-pe", "10.0.23.0", M31)],
     "core-central": [("core-p", "10.0.14.1", M31), ("central-dc-pe", "10.0.14.0", M31)],
     "core-dn":      [("core-p", "10.0.15.1", M31), ("dn-pe", "10.0.15.0", M31)],
     # access links

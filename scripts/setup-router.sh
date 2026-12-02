@@ -13,9 +13,9 @@ NAME=${1:?usage: setup-router.sh <router name>}
 # Per router: loopback index, local core-link addresses, and VRF links as
 # VRF:local-ip:ce-ip (ce-ip empty when the link has no BGP neighbour).
 case $NAME in
-core-p) IDX=1; CORE_IPS="10.0.12.1 10.0.13.1 10.0.14.1 10.0.15.1"; VRF_LINKS="" ;;
-agg-pe) IDX=2; CORE_IPS="10.0.12.0"; VRF_LINKS="N3:$GNB_LINK_PE:" ;;
-edge-dc-pe) IDX=3; CORE_IPS="10.0.13.0"
+core-p) IDX=1; CORE_IPS="10.0.12.1 10.0.14.1 10.0.15.1"; VRF_LINKS="" ;;
+agg-pe) IDX=2; CORE_IPS="10.0.12.0 10.0.23.1"; VRF_LINKS="N3:$GNB_LINK_PE:" ;;
+edge-dc-pe) IDX=3; CORE_IPS="10.0.23.0"
 	VRF_LINKS="N3:192.168.13.1:192.168.13.2 N6:192.168.16.1:192.168.16.2 N4:192.168.14.1:" ;;
 central-dc-pe) IDX=4; CORE_IPS="10.0.14.0"
 	VRF_LINKS="N3:192.168.23.1:192.168.23.2 N6:192.168.26.1:192.168.26.2 N4:192.168.24.1: N4:$CORE_LINK_PE:" ;;

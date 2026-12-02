@@ -10,7 +10,9 @@ mkdir -p "$LOG_DIR"
 # Transport (AS 65000): IS-IS L2 + SR-MPLS, VPNv4 via the route reflector on core-p.
 #   loopbacks 10.255.0.N, prefix-SID index N (label 16000+N):
 #   1 core-p (P + RR), 2 agg-pe, 3 edge-dc-pe, 4 central-dc-pe, 5 dn-pe
-#   core links 10.0.1N.0/31: core-p .1, PE N .0
+#   core links 10.0.XY.0/31 between routers X < Y (X gets .1, Y gets .0):
+#   core-p-agg-pe 10.0.12, agg-pe-edge-dc-pe 10.0.23, core-p-central-dc-pe 10.0.14,
+#   core-p-dn-pe 10.0.15. The edge DC is one hop from agg-pe, central two.
 # VRFs (RT 65000:<table>): N3 = 103, N4 = 104, N6 = 106
 # Sites (AS 65100, FRR inside the UPF namespace), S = 1 edge, 2 central:
 #   N3 link 192.168.S3.0/30, N6 link 192.168.S6.0/30, N4 link 192.168.S4.0/30 (PE .1, site .2)

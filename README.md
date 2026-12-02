@@ -8,22 +8,27 @@ One CloudLab profile combining the two parts of the work:
   SMF.
 
 ```
-                                   core-p  (P + VPNv4 RR, 10.255.0.1)
-                 ┌──────────────┬─────┴───────┬────────────────┐
-              agg-pe       edge-dc-pe     central-dc-pe       dn-pe
-             (VRF N3)    (N3, N6, N4)    (N3, N6, N4)       (VRF N6)
-                │          │   │   │      │   │   │  │          │
-               gnb        N3  N6  N4     N3  N6  N4 N4        dn-host
-            10.31.0.2      edge-site      central-site  core   10.60.0.2
-                         (U17: BESS+FRR) (U17: BESS+FRR) (pfcpsim + pfcp-proxy, 10.40.0.2)
+ gnb ── agg-pe ── edge-dc-pe ── edge-site (U17: BESS + FRR)
+10.31.0.2  │ (N3)    (N3, N6, N4)
+           │
+         core-p  (P + VPNv4 RR, 10.255.0.1)
+          │    \
+          │     central-dc-pe ── central-site (U17: BESS + FRR)
+          │     (N3, N6, N4)  └─ core (pfcpsim + pfcp-proxy, 10.40.0.2)
+          │
+        dn-pe (VRF N6) ── dn-host 10.60.0.2
 ```
+
+The edge DC hangs off `agg-pe`, one hop from the gNB side. The central DC
+and the DN are behind `core-p`, so central is always the longer path, as in
+a real edge deployment.
 
 ## Address plan
 
 | | Address | Notes |
 |---|---|---|
 | Loopbacks | 10.255.0.N/32, SID index N (label 16000+N) | 1 core-p, 2 agg-pe, 3 edge-dc-pe, 4 central-dc-pe, 5 dn-pe |
-| Core links | 10.0.1N.0/31 | core-p .1, PE N .0; IS-IS L2, SR-MPLS |
+| Core links | 10.0.XY.0/31, X < Y: X .1, Y .0 | core-p–agg-pe 10.0.12, agg-pe–edge-dc-pe 10.0.23, core-p–central-dc-pe 10.0.14, core-p–dn-pe 10.0.15; IS-IS L2, SR-MPLS |
 | VRFs | N3 = table/RT 103, N4 = 104, N6 = 106 | RD `<loopback>:<table>` |
 | gNB link | 10.31.0.0/30 | agg-pe .1 (VRF N3), gnb .2 = GTP-U endpoint |
 | DN link | 10.60.0.0/30 | dn-pe .1 (VRF N6), dn-host .2 (UDP echo :9000) |
